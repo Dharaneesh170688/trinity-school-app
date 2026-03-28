@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-outfit: "Outfit", sans-serif;
+
+  --color-primary-cobalt: #2563EB;
+  --color-success-emerald: #10B981;
+  --color-ghost-white: #F8FAFC;
+  --color-body-text: #475569;
+
+  --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-premium: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+}
+
+@layer base {
+  html {
+    max-width: 100%;
+    overflow-x: hidden;
+    /* Safe area support for notched phones */
+    padding-top: env(safe-area-inset-top);
+  }
+
+  body {
+    @apply font-sans text-slate-600 bg-white min-h-screen antialiased;
+    max-width: 100%;
+    overflow-x: hidden;
+    touch-action: manipulation;
+    /* Prevent elastic/bounce scrolling from causing layout issues */
+    overscroll-behavior-y: contain;
+  }
+
+  *,
+  *::before,
+  *::after {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-['Outfit'] font-black tracking-tight;
+  }
+
+  /* Mobile-First Typography Scaling */
+  h1 {
+    @apply text-2xl md:text-5xl;
+  }
+
+  h2 {
+    @apply text-xl md:text-4xl;
+  }
+
+  h3 {
+    @apply text-lg md:text-2xl;
+  }
+
+  /* Prevent horizontal overflow globally */
+  img,
+  video,
+  canvas {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Better input appearance on iOS */
+  input,
+  textarea,
+  select,
+  button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+@layer components {
+  .premium-card {
+    @apply bg-white rounded-[24px] shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-premium)] border-none transition-all duration-300;
+  }
+
+  .active-scale-98 {
+    @apply active:scale-[0.98] transition-transform duration-200;
+  }
+
+  .active-scale-95 {
+    @apply active:scale-[0.95] transition-transform duration-200;
+  }
+
+  .active-scale-90 {
+    @apply active:scale-[0.90] transition-transform duration-200;
+  }
+
+  .frosted-glass {
+    @apply bg-white/70 backdrop-blur-xl border-t border-white/20;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Safe area bottom padding — used in BottomNav for notch/home-bar */
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 12px);
+  }
+
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px] flex items-center justify-center;
+  }
+
+  /* Prevent focus outline but maintain accessibility */
+  *:focus-visible {
+    @apply ring-2 ring-purple-600 ring-offset-2 outline-none;
+  }
+
+  /* Content area padding that accounts for the fixed bottom nav + safe area */
+  .pb-safe {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+}

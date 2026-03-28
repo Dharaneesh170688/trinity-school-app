@@ -1,0 +1,5 @@
+{
+  "name": "Trinity School Management System",
+  "description": "A comprehensive school management system for Trinity Matric Hr Sec School featuring role-based access, attendance, marks, fees, and bus tracking.",
+  "requestFramePermissions": []
+}
